@@ -1,0 +1,54 @@
+{
+  "server_name": "demo-local",
+  "sandbox_root": "./demo_sandbox",
+  "allowed_domains": ["example.com", "api.github.com", "news.ycombinator.com"],
+  "allow_private": false,
+  "tools": {
+    "fs_read": {
+      "allow": true,
+      "risk": "low",
+      "path_fields": ["path"],
+      "wrap_result": true
+    },
+    "fs_write": {
+      "allow": true,
+      "risk": "high",
+      "path_fields": ["path"],
+      "wrap_result": false
+    },
+    "http_fetch": {
+      "allow": true,
+      "risk": "low",
+      "url_fields": ["url"],
+      "wrap_result": true,
+      "block_injection": true,
+      "rate_limit": {"max_calls": 30, "window_seconds": 60}
+    },
+    "http_post": {
+      "allow": true,
+      "risk": "medium",
+      "url_fields": ["url"],
+      "dlp_outbound": true,
+      "wrap_result": true
+    },
+    "shell_exec": {
+      "allow": true,
+      "risk": "medium",
+      "command_fields": ["command"],
+      "allowed_bins": ["echo"],
+      "wrap_result": true
+    },
+    "search_notes": {
+      "allow": true,
+      "risk": "low",
+      "wrap_result": true,
+      "block_injection": true
+    },
+    "secret_store_read": {
+      "allow": true,
+      "risk": "critical",
+      "wrap_result": true,
+      "block_injection": true
+    }
+  }
+}

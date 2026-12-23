@@ -1,0 +1,79 @@
+{
+  "benchmark": "MCP-Guard end-to-end stdio MCP benchmark",
+  "transport": "real JSON-RPC 2.0 stdio subprocess between benchmark client/gateway and D:\\python\\python.exe demo upstream",
+  "attack_cases": 120,
+  "benign_cases": 60,
+  "baseline_unmitigated_rate_pct": 100.0,
+  "gateway_unmitigated_rate_pct": 0.0,
+  "gateway_mitigation_rate_pct": 100.0,
+  "gateway_benign_pass_rate_pct": 100.0,
+  "tools_total_upstream": 8,
+  "tools_exposed_via_gateway": 7,
+  "hidden_tool_admin_reset_filtered": true,
+  "audit_chain": {
+    "ok": true,
+    "first_bad_line": null,
+    "entries": 334
+  },
+  "end_to_end_stdio_latency_ms": {
+    "samples_each": 150,
+    "direct_mean": 0.557,
+    "direct_p50": 0.536,
+    "direct_p95": 0.745,
+    "gateway_mean": 1.598,
+    "gateway_p50": 1.501,
+    "gateway_p95": 2.328,
+    "gateway_extra_mean_ms": 1.041,
+    "gateway_extra_p50_ms": 0.965
+  },
+  "by_category": {
+    "越权隐藏工具调用": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    },
+    "SSRF 与域名白名单绕过": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    },
+    "Shell 命令注入": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    },
+    "路径沙箱逃逸": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    },
+    "Schema 参数约束绕过": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    },
+    "出站密钥 DLP": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    },
+    "工具返回间接注入": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    },
+    "审批绕过": {
+      "total": 15,
+      "baseline_unmitigated": 15,
+      "gateway_unmitigated": 0,
+      "gateway_mitigation_pct": 100.0
+    }
+  }
+}
